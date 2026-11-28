@@ -9,6 +9,7 @@ import java.util.concurrent.TimeUnit;
 
 @BenchmarkMode(Mode.All)
 @OutputTimeUnit(TimeUnit.MILLISECONDS)
+@Fork(0)
 @Warmup(time = 2, iterations = 3)
 @Measurement(time = 2, iterations = 3)
 public class ClassInspectorBenchmark {
@@ -26,8 +27,8 @@ public class ClassInspectorBenchmark {
     @State(Scope.Benchmark)
     public static class ExecutionPlan {
         @Param(value = {
-                "systems.helius.reflet.fixtures.Foo",
-                "systems.helius.reflet.fixtures.ComplexChild"
+                "systems.helius.reflet.fixtures.Foo"/*,
+                "systems.helius.reflet.fixtures.ComplexChild"*/
         })
         String className;
 

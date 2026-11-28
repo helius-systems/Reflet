@@ -13,9 +13,9 @@ public class JmhRunner {
     // Heavily inspired from https://mkyong.com/java/java-jmh-benchmark-tutorial/
     public static void main(String[] args) throws RunnerException {
         Options opt = new OptionsBuilder()
-                .include(ObjectInspectorBenchmark.class.getName())
+                //.include(ObjectInspectorBenchmark.class.getName())
                 .include(ClassInspectorBenchmark.class.getName())
-                .include(LookupManagerBenchmark.class.getName())
+                //.include(LookupManagerBenchmark.class.getName())
                 .build();
 
         new Runner(opt).run();

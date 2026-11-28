@@ -69,6 +69,7 @@ import java.util.concurrent.TimeUnit;
  */
 @BenchmarkMode(Mode.AverageTime)
 @OutputTimeUnit(TimeUnit.MILLISECONDS)
+@Fork(0)
 @Warmup(time = 2, iterations = 3)
 @Measurement(time = 2, iterations = 3)
 public class ObjectInspectorBenchmark {
