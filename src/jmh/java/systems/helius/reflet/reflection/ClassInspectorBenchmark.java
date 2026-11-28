@@ -4,6 +4,7 @@ import org.openjdk.jmh.annotations.*;
 import org.openjdk.jmh.infra.Blackhole;
 import systems.helius.reflet.CachingClassInspector;
 import systems.helius.reflet.ClassInspector;
+import systems.helius.reflet.fixtures.ComplexChild;
 
 import java.util.concurrent.TimeUnit;
 
@@ -15,34 +16,13 @@ import java.util.concurrent.TimeUnit;
 public class ClassInspectorBenchmark {
 
     @Benchmark
-    public void getAllFieldsHierarchical_noCache(Basic inspector, ExecutionPlan plan, Blackhole bh) {
-        bh.consume(inspector.inspector.getAllFieldsHierarchical(plan.classToInspect));
+    public void getAllFieldsHierarchical_noCache(Basic inspector, Blackhole bh) {
+        bh.consume(inspector.inspector.getAllFieldsHierarchical(ComplexChild.class));
     }
 
     @Benchmark
-    public void getAllFieldsHierarchical_cached(Caching inspector, ExecutionPlan plan, Blackhole bh) {
-        bh.consume(inspector.inspector.getAllFieldsHierarchical(plan.classToInspect));
-    }
-
-    @State(Scope.Benchmark)
-    public static class ExecutionPlan {
-        @Param(value = {
-                "systems.helius.reflet.fixtures.Foo"/*,
-                "systems.helius.reflet.fixtures.ComplexChild"*/
-        })
-        String className;
-
-        Class<?> classToInspect;
-
-        @Setup
-        public void getClassToInspect() {
-            try {
-                System.out.println("Setting class to inspect: " + className);
-                classToInspect = Class.forName(className);
-            } catch (ClassNotFoundException e) {
-                throw new RuntimeException(e);
-            }
-        }
+    public void getAllFieldsHierarchical_cached(Caching inspector, Blackhole bh) {
+        bh.consume(inspector.inspector.getAllFieldsHierarchical(ComplexChild.class));
     }
 
     @State(Scope.Benchmark)

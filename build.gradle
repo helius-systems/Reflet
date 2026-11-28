@@ -82,6 +82,7 @@ jmh {
 
     if (providers.gradleProperty("benchmarkProfile").getOrElse("full") == "ci") {
         fork = 1
+        benchmarkMode = ["avgt"]
         warmupIterations = 1
         iterations = 2
         warmup = "3s"
