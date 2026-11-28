@@ -1,48 +1,35 @@
 package systems.helius.reflet.accessors;
 
-import java.lang.reflect.Field;
-import java.util.Objects;
+import org.jspecify.annotations.Nullable;
 
 /**
- * Represents a value, the object that holds it, and the field that holds it.
+ * A pointer to a value, its holder, and what holds it.
+ * @implSpec Implementations must implement equals and hashCode such that value and holders must be compared by identity.
  * @param <T> the type of the value
  */
-public class Pointer<T> {
-    private final T value;
-    private final Object holder;
-    private final Field holdingField;
+public interface Pointer<T> {
+    /**
+     * Get the value that this pointer points to.
+     * @return the value that this pointer points to. May be null if the pointer points to null.
+     */
+    @Nullable T get();
 
-    public Pointer(T value, Object holder, Field holdingField) {
-        this.value = value;
-        this.holder = holder;
-        this.holdingField = holdingField;
-    }
+    /**
+     * Get the object that holds the value that this pointer points to.
+     * @return the object that holds the value that this pointer points to.
+     */
+    Object getHolder();
 
-    @Override
-    public boolean equals(Object obj) {
-        if (obj == null || getClass() != obj.getClass()) return false;
+    /**
+     * Check if the value that this pointer points to is writable.
+     * @return true if the value is writable, false otherwise.
+     */
+    boolean isWritable();
 
-        Pointer<?> o = (Pointer<?>) obj;
-        return this.value == o.value && this.holder == o.holder && this.holdingField.equals(o.holdingField);
-    }
-
-    @Override
-    public int hashCode() {
-        int result = System.identityHashCode(value);
-        result = 31 * result + System.identityHashCode(holder);
-        result = 31 * result + Objects.hashCode(holdingField);
-        return result;
-    }
-
-    public T getValue() {
-        return value;
-    }
-
-    public Object getHolder() {
-        return holder;
-    }
-
-    public Field getHoldingField() {
-        return holdingField;
-    }
+    /**
+     * Set the value that this pointer points to.
+     * @param value the value to set. May be null.
+     * @throws UnsupportedOperationException if the value is not writable.
+     */
+    void set(@Nullable T value);
 }

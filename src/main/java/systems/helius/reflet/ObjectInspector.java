@@ -1,7 +1,7 @@
 package systems.helius.reflet;
 
 import org.jspecify.annotations.Nullable;
-import systems.helius.reflet.accessors.Pointer;
+import systems.helius.reflet.accessors.FieldPointer;
 import systems.helius.reflet.exceptions.*;
 
 import systems.helius.reflet.accessors.Content;
@@ -49,8 +49,8 @@ public class ObjectInspector {
         return found;
     }
 
-    public <T> Set<Pointer<T>> seekPointers(Class<T> targetType, Object root, Lookup context, PointerPredicate<T> predicate) throws InspectionException {
-        Set<Pointer<T>> found = Collections.newSetFromMap(new IdentityHashMap<>());
+    public <T> Set<FieldPointer<T>> seekPointers(Class<T> targetType, Object root, Lookup context, PointerPredicate<T> predicate) throws InspectionException {
+        Set<FieldPointer<T>> found = Collections.newSetFromMap(new IdentityHashMap<>());
         Set<Object> visited = Collections.newSetFromMap(new IdentityHashMap<>());
         // TODO
         return found;

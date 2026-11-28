@@ -8,7 +8,7 @@ import java.util.HashSet;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class PointerTest {
+class FieldPointerTest {
 
     /**
      * Tests that if two instances of Pointer have two values that are equal but not the same,
@@ -27,11 +27,11 @@ class PointerTest {
         var holder = new Foo(2, "Holder");
         Field holdingField = Foo.class.getDeclaredFields()[0];
 
-        var pointerA = new Pointer<>(fooA, holder, holdingField);
-        var pointerB = new Pointer<>(fooB, holder, holdingField);
+        var pointerA = new FieldPointer<>(fooA, holder, holdingField);
+        var pointerB = new FieldPointer<>(fooB, holder, holdingField);
         assertNotEquals(pointerA, pointerB);
 
-        var set = new HashSet<Pointer<Foo>>();
+        var set = new HashSet<FieldPointer<Foo>>();
         set.add(pointerA);
         set.add(pointerB);
         assertEquals(2, set.size());
@@ -41,7 +41,7 @@ class PointerTest {
     @Test
     void GivenPointer_WhenComparedWithNull_ThenItIsNotEqual() throws NoSuchFieldException {
         // Given
-        var pointer = new Pointer<>(new Foo(1, "value"), new Foo(2, "holder"), holdingField("a"));
+        var pointer = new FieldPointer<>(new Foo(1, "value"), new Foo(2, "holder"), holdingField("a"));
 
         // When & Then
         assertNotEquals(pointer, null);
@@ -50,7 +50,7 @@ class PointerTest {
     @Test
     void GivenPointer_WhenComparedWithDifferentClass_ThenItIsNotEqual() throws NoSuchFieldException {
         // Given
-        var pointer = new Pointer<>(new Foo(1, "value"), new Foo(2, "holder"), holdingField("a"));
+        var pointer = new FieldPointer<>(new Foo(1, "value"), new Foo(2, "holder"), holdingField("a"));
 
         // When & Then
         assertNotEquals(pointer, new Object());
@@ -64,8 +64,8 @@ class PointerTest {
         var valueB = new Foo(1, "value");
         var holder = new Foo(2, "holder");
         var field = holdingField("a");
-        var pointerA = new Pointer<>(valueA, holder, field);
-        var pointerB = new Pointer<>(valueB, holder, field);
+        var pointerA = new FieldPointer<>(valueA, holder, field);
+        var pointerB = new FieldPointer<>(valueB, holder, field);
 
         // When & Then
         assertNotEquals(pointerA, pointerB);
@@ -78,8 +78,8 @@ class PointerTest {
         var holderA = new Foo(2, "holder");
         var holderB = new Foo(2, "holder");
         var field = holdingField("a");
-        var pointerA = new Pointer<>(value, holderA, field);
-        var pointerB = new Pointer<>(value, holderB, field);
+        var pointerA = new FieldPointer<>(value, holderA, field);
+        var pointerB = new FieldPointer<>(value, holderB, field);
 
         // When & Then
         assertNotEquals(pointerA, pointerB);
@@ -90,8 +90,8 @@ class PointerTest {
         // Given
         var value = new Foo(1, "value");
         var holder = new Foo(2, "holder");
-        var pointerA = new Pointer<>(value, holder, holdingField("a"));
-        var pointerB = new Pointer<>(value, holder, holdingField("b"));
+        var pointerA = new FieldPointer<>(value, holder, holdingField("a"));
+        var pointerB = new FieldPointer<>(value, holder, holdingField("b"));
 
         // When & Then
         assertNotEquals(pointerA, pointerB);
@@ -103,9 +103,9 @@ class PointerTest {
         var value = new Foo(1, "value");
         var holder = new Foo(2, "holder");
         var field = holdingField("a");
-        var pointerA = new Pointer<>(value, holder, field);
-        var pointerB = new Pointer<>(value, holder, field);
-        var pointerC = new Pointer<>(value, holder, field);
+        var pointerA = new FieldPointer<>(value, holder, field);
+        var pointerB = new FieldPointer<>(value, holder, field);
+        var pointerC = new FieldPointer<>(value, holder, field);
 
         // When & Then
         assertEquals(pointerA, pointerA);
