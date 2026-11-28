@@ -47,7 +47,7 @@ public sealed class ClassInspector permits CachingClassInspector {
      * Get all the fields that are present in members of a given class.
      * Recursively checks up into the class tree of clazz to accumulate members.
      *
-     * @param clazz to analyze
+     * @param clazz to analyse
      * @return all the fields that members of clazz have. The returned list is unmodifiable.
      */
     public List<Field> getAllFieldsFlat(Class<?> clazz) {
@@ -63,7 +63,7 @@ public sealed class ClassInspector permits CachingClassInspector {
     /**
      * Get all the fields and their private handle that are present in members of a given class.
      *
-     * @param clazz   to analyze
+     * @param clazz   to analyse
      * @param context the context of the lookup
      * @return a map where the key is the field and the value its access handle.
      * @throws IllegalAccessException if the context is not allowed to access the field
