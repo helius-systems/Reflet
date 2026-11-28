@@ -33,9 +33,9 @@ import java.util.concurrent.TimeUnit;
  */
 @BenchmarkMode(Mode.AverageTime)
 @OutputTimeUnit(TimeUnit.NANOSECONDS)
-@Fork(value = 2)
-@Warmup(time = 5, iterations = 5)
-@Measurement(time = 10, iterations = 5)
+@Fork(0)
+@Warmup(time = 2, iterations = 3)
+@Measurement(time = 2, iterations = 3)
 public class LookupManagerBenchmark {
 
     private static final MethodHandles.Lookup LOOKUP = MethodHandles.lookup();
