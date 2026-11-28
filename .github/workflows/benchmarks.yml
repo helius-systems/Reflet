@@ -33,7 +33,13 @@ jobs:
       - name: Run JMH
         run: ./gradlew jmh -PbenchmarkProfile=ci
 
-      - name: Compare with published benchmarks
+      - name: Download previous benchmark data
+        uses: actions/cache@v6.1.0
+        with:
+          path: ./cache
+          key: ${{ runner.os }}-benchmark
+
+      - name: Compare & Publish Benchmarks
         uses: benchmark-action/github-action-benchmark@v1.22.2
         with:
           name: Reflet Benchmarks
