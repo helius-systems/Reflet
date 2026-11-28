@@ -19,7 +19,7 @@ public record ExceptionContext(Throwable thrown,
                                Class<?> targetType,
                                Origin origin) {
     /**
-     * Identifies the boundary that caught an introspection exception.
+     * Identifies the boundary that caught an inspection exception.
      */
     public enum Origin {
         /**

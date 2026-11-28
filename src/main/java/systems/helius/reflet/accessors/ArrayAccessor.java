@@ -1,8 +1,8 @@
 package systems.helius.reflet.accessors;
 
 import org.jspecify.annotations.Nullable;
-import systems.helius.reflet.IntrospectionContext;
-import systems.helius.reflet.IntrospectionSettings;
+import systems.helius.reflet.InspectionContext;
+import systems.helius.reflet.InspectionSettings;
 
 import java.lang.reflect.Array;
 import java.lang.reflect.Field;
@@ -21,7 +21,7 @@ public class ArrayAccessor implements ContentAccessor {
     }
 
     @Override
-    public Collection<Content> extract(Object current, @Nullable Field holdingField, IntrospectionContext<?> context, IntrospectionSettings settings) {
+    public Collection<Content> extract(Object current, @Nullable Field holdingField, InspectionContext<?> context, InspectionSettings settings) {
         Stream<?> source;
         if (current.getClass().getComponentType().isPrimitive()) {
             final int LENGTH = Array.getLength(current);

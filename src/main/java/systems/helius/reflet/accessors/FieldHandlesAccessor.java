@@ -35,7 +35,7 @@ public class FieldHandlesAccessor implements ContentAccessor {
     }
 
     @Override
-    public Collection<Content> extract(Object current, @Nullable Field holdingField, IntrospectionContext<?> context, IntrospectionSettings settings) throws AccessorException {
+    public Collection<Content> extract(Object current, @Nullable Field holdingField, InspectionContext<?> context, InspectionSettings settings) throws AccessorException {
         Map<Class<?>, List<Field>> fields = classInspector.getAllFieldsHierarchical(current.getClass());
         if (fields.isEmpty()) return Collections.emptyList();
 
@@ -88,14 +88,14 @@ public class FieldHandlesAccessor implements ContentAccessor {
      * Resolves the root class lookup for the current object.
      *
      * @param current  the object being inspected.
-     * @param context  the current introspection context.
+     * @param context  the current inspection context.
      * @param settings settings of the current search.
      * @return the lookup, or {@code null} when access is denied and denial should be skipped.
      * @throws AccessorException if access is denied and denial should fail the search.
      */
     private MethodHandles.@Nullable Lookup getClassLookup(Object current,
-                                                IntrospectionContext<?> context,
-                                                IntrospectionSettings settings) throws AccessorException {
+                                                InspectionContext<?> context,
+                                                InspectionSettings settings) throws AccessorException {
         Result<MethodHandles.Lookup, Supplier<String>> lookupResult =
                 lookupManager.getPrivilegedLookup(current.getClass(), context.rootLookup(), MethodHandles.lookup());
         if (lookupResult.isErr()) {

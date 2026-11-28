@@ -1,7 +1,7 @@
 package systems.helius.reflet.fixtures;
 
-import systems.helius.reflet.IntrospectionContext;
-import systems.helius.reflet.IntrospectionSettings;
+import systems.helius.reflet.InspectionContext;
+import systems.helius.reflet.InspectionSettings;
 import systems.helius.reflet.exceptions.AccessorException;
 import systems.helius.reflet.accessors.Content;
 import systems.helius.reflet.accessors.ContentAccessor;
@@ -48,8 +48,8 @@ public class CourseDirectFieldAccessor implements ContentAccessor {
     @Override
     public Collection<Content> extract(Object current,
                                        @Nullable Field holdingField,
-                                       IntrospectionContext<?> context,
-                                       IntrospectionSettings settings) throws AccessorException {
+                                       InspectionContext<?> context,
+                                       InspectionSettings settings) throws AccessorException {
         Course course = (Course) current;
         List<Content> contents = new ArrayList<>(5);
         contents.add(new Content(course.title, TITLE_FIELD));

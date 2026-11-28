@@ -6,7 +6,7 @@ import systems.helius.reflet.accessors.Content;
 import systems.helius.reflet.accessors.ContentAccessor;
 import systems.helius.reflet.exceptions.ExceptionContext;
 import systems.helius.reflet.exceptions.ExceptionResolution;
-import systems.helius.reflet.exceptions.IntrospectionFailureHandler;
+import systems.helius.reflet.exceptions.InspectionFailureHandler;
 
 import java.lang.reflect.Field;
 import java.util.Collection;
@@ -14,12 +14,12 @@ import java.util.Collections;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class IntrospectionSettingsTest {
+class InspectionSettingsTest {
 
     @Test
     void GivenDefaultSettings_WhenRead_ThenTheyMatchTheDocumentedDefaults() {
         // Given
-        IntrospectionSettings settings = new IntrospectionSettings();
+        InspectionSettings settings = new InspectionSettings();
 
         // When
         ExceptionResolution resolution = settings.getExceptionHandler().handle(
@@ -39,10 +39,10 @@ class IntrospectionSettingsTest {
     void GivenCustomBuilderValues_WhenBuilt_ThenSettingsExposeTheDocumentedValues() {
         // Given
         ContentAccessor customAccessor = new StubAccessor();
-        IntrospectionFailureHandler customHandler = context -> ExceptionResolution.skip();
+        InspectionFailureHandler customHandler = context -> ExceptionResolution.skip();
 
         // When
-        IntrospectionSettings settings = IntrospectionSettings.builder()
+        InspectionSettings settings = InspectionSettings.builder()
                 .withAccessDenialPolicy(AccessDenialPolicy.FAIL)
                 .withExceptionHandler(customHandler)
                 .withEnterTargetType(false)
@@ -62,8 +62,8 @@ class IntrospectionSettingsTest {
     void GivenSettings_WhenToBuilder_ThenItCopiesTheDocumentedValues() {
         // Given
         ContentAccessor customAccessor = new StubAccessor();
-        IntrospectionFailureHandler customHandler = context -> ExceptionResolution.skip();
-        IntrospectionSettings original = IntrospectionSettings.builder()
+        InspectionFailureHandler customHandler = context -> ExceptionResolution.skip();
+        InspectionSettings original = InspectionSettings.builder()
                 .withAccessDenialPolicy(AccessDenialPolicy.FAIL)
                 .withExceptionHandler(customHandler)
                 .withEnterTargetType(false)
@@ -72,7 +72,7 @@ class IntrospectionSettingsTest {
                 .build();
 
         // When
-        IntrospectionSettings copy = original.toBuilder().build();
+        InspectionSettings copy = original.toBuilder().build();
 
         // Then
         assertEquals(original.getAccessDenialPolicy(), copy.getAccessDenialPolicy());
@@ -86,17 +86,17 @@ class IntrospectionSettingsTest {
     @Test
     void GivenNullBuilderArguments_WhenConfigured_ThenTheyAreRejected() {
         assertThrows(NullPointerException.class,
-                () -> IntrospectionSettings.builder().withAccessDenialPolicy(null));
+                () -> InspectionSettings.builder().withAccessDenialPolicy(null));
         assertThrows(NullPointerException.class,
-                () -> IntrospectionSettings.builder().withExceptionHandler(null));
+                () -> InspectionSettings.builder().withExceptionHandler(null));
         assertThrows(NullPointerException.class,
-                () -> IntrospectionSettings.builder().withContentAccessor(null));
+                () -> InspectionSettings.builder().withContentAccessor(null));
     }
 
     @Test
     void GivenNegativeMaxDepth_WhenBuild_ThenItRejectsTheConfiguration() {
         // Given
-        IntrospectionSettings.Builder builder = IntrospectionSettings.builder().withMaxDepth(-1);
+        InspectionSettings.Builder builder = InspectionSettings.builder().withMaxDepth(-1);
 
         // When / Then
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, builder::build);
@@ -110,8 +110,8 @@ class IntrospectionSettingsTest {
         }
 
         @Override
-        public Collection<Content> extract(Object current, Field holdingField, IntrospectionContext<?> context,
-                                          IntrospectionSettings settings) {
+        public Collection<Content> extract(Object current, Field holdingField, InspectionContext<?> context,
+                                          InspectionSettings settings) {
             return Collections.emptyList();
         }
     }

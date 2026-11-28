@@ -33,7 +33,7 @@ class FieldHandlesAccessorTest {
         FieldHandlesAccessor accessor = new FieldHandlesAccessor(new ClassInspector(), new LookupManager());
         ChildSample sample = new ChildSample();
 
-        Collection<Content> extracted = accessor.extract(sample, null, newContext(accessor), new IntrospectionSettings());
+        Collection<Content> extracted = accessor.extract(sample, null, newContext(accessor), new InspectionSettings());
 
         assertEquals(2, extracted.size());
         assertEquals(Set.of("child-value", 7), extracted.stream().map(Content::value).collect(java.util.stream.Collectors.toSet()));
@@ -45,7 +45,7 @@ class FieldHandlesAccessorTest {
         FieldHandlesAccessor accessor = new FieldHandlesAccessor(new ClassInspector(), new LookupManager());
         String unreadableObject = "unreadable";
 
-        IntrospectionSettings settings = IntrospectionSettings.builder()
+        InspectionSettings settings = InspectionSettings.builder()
                 .withAccessDenialPolicy(AccessDenialPolicy.SKIP)
                 .build();
 
@@ -59,7 +59,7 @@ class FieldHandlesAccessorTest {
         FieldHandlesAccessor accessor = new FieldHandlesAccessor(new ClassInspector(), new LookupManager());
         String unreadableObject = "unreadable";
 
-        IntrospectionSettings settings = IntrospectionSettings.builder()
+        InspectionSettings settings = InspectionSettings.builder()
                 .withAccessDenialPolicy(AccessDenialPolicy.FAIL)
                 .build();
 
@@ -76,7 +76,7 @@ class FieldHandlesAccessorTest {
         FieldHandlesAccessor accessor = new FieldHandlesAccessor(new ClassInspector(), new LookupManager());
         var obj = new ObjectWithInaccessibleParent();
 
-        IntrospectionSettings settings = IntrospectionSettings.builder()
+        InspectionSettings settings = InspectionSettings.builder()
                 .withAccessDenialPolicy(AccessDenialPolicy.SKIP)
                 .build();
 
@@ -91,7 +91,7 @@ class FieldHandlesAccessorTest {
         FieldHandlesAccessor accessor = new FieldHandlesAccessor(new ClassInspector(), new LookupManager());
         var obj = new ObjectWithInaccessibleParent();
 
-        IntrospectionSettings settings = IntrospectionSettings.builder()
+        InspectionSettings settings = InspectionSettings.builder()
                 .withAccessDenialPolicy(AccessDenialPolicy.FAIL)
                 .build();
 
@@ -103,8 +103,8 @@ class FieldHandlesAccessorTest {
         }
     }
 
-    private static IntrospectionContext<Object> newContext(ContentAccessor accessor) {
-        return new IntrospectionContext<>(
+    private static InspectionContext<Object> newContext(ContentAccessor accessor) {
+        return new InspectionContext<>(
                 Object.class,
                 MethodHandles.lookup(),
                 new HashSet<>(),

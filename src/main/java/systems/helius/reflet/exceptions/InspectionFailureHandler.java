@@ -4,10 +4,10 @@ package systems.helius.reflet.exceptions;
  * Policy invoked whenever an exception is thrown during content extraction or descent.
  */
 @FunctionalInterface
-public interface IntrospectionFailureHandler {
+public interface InspectionFailureHandler {
 
     /**
-     * Resolves a thrown introspection exception.
+     * Resolves a thrown inspection exception.
      *
      * @param context the exception context.
      * @return the selected resolution.
@@ -20,7 +20,7 @@ public interface IntrospectionFailureHandler {
      *
      * @return a handler that always returns {@link ExceptionResolution#propagate()}.
      */
-    static IntrospectionFailureHandler propagateAll() {
+    static InspectionFailureHandler propagateAll() {
         return context -> ExceptionResolution.propagate();
     }
 }

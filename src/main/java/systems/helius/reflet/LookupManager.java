@@ -14,7 +14,7 @@ import java.util.function.Supplier;
  * Resolves privileged (private-level) {@link Lookup}s on target classes so that reflective
  * accessors can read otherwise-inaccessible fields.
  *
- * <p>This manager sits on the hottest path of an introspection: {@code FieldHandlesAccessor}
+ * <p>This manager sits on the hottest path of an inspection: {@code FieldHandlesAccessor}
  * asks for a privileged lookup for (almost) every object it visits. Two optimizations keep that
  * path cheap:</p>
  * <ul>
@@ -46,7 +46,7 @@ public final class LookupManager {
 
     /**
      * Memoized full-power lookups, keyed by target class. Only successful acquisitions are stored,
-     * which bounds the map to classes the caller is genuinely allowed to introspect.
+     * which bounds the map to classes the caller is genuinely allowed to inspect.
      */
     private final Map<Class<?>, Lookup> privilegedLookups = new ConcurrentHashMap<>();
 

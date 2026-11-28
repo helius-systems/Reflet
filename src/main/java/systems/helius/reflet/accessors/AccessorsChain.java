@@ -57,13 +57,13 @@ public class AccessorsChain implements ContentAccessor {
      * @param current      the current value to access the innards of.
      * @param holdingField the field that contained the current value.
      *                     Null when current is the root of the search.
-     * @param context      the current introspection context
+     * @param context      the current inspection context
      * @param settings     settings of the current search
      * @return the content of the object
      * @throws AccessorException if the selected accessor fails and either it is marked fatal or the handler resolves to propagate the exception.
      */
     @Override
-    public Collection<Content> extract(Object current, @Nullable Field holdingField, IntrospectionContext<?> context, IntrospectionSettings settings) throws AccessorException {
+    public Collection<Content> extract(Object current, @Nullable Field holdingField, InspectionContext<?> context, InspectionSettings settings) throws AccessorException {
         Collection<Content> extracted = null;
 
         Class<?> targetClass = current.getClass();
@@ -83,7 +83,7 @@ public class AccessorsChain implements ContentAccessor {
         return Objects.requireNonNullElse(extracted, Collections.emptyList());
     }
 
-    private Collection<Content> extractWith(Object current, Field holdingField, IntrospectionContext<?> context, IntrospectionSettings settings, ContentAccessor accessor) throws AccessorException {
+    private Collection<Content> extractWith(Object current, Field holdingField, InspectionContext<?> context, InspectionSettings settings, ContentAccessor accessor) throws AccessorException {
         try {
             return accessor.extract(current, holdingField, context, settings);
         } catch (AccessorException | RuntimeException e) {

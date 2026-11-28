@@ -12,12 +12,12 @@ import org.openjdk.jmh.annotations.Setup;
 import org.openjdk.jmh.annotations.State;
 import org.openjdk.jmh.annotations.Warmup;
 import org.openjdk.jmh.infra.Blackhole;
-import systems.helius.reflet.BeanIntrospector;
+import systems.helius.reflet.ObjectInspector;
 import systems.helius.reflet.accessors.ArrayAccessor;
 import systems.helius.reflet.accessors.FieldHandlesAccessor;
 import systems.helius.reflet.accessors.IterativeAccessor;
 import systems.helius.reflet.accessors.IterativeMapAccessor;
-import systems.helius.reflet.exceptions.IntrospectionException;
+import systems.helius.reflet.exceptions.InspectionException;
 import systems.helius.reflet.fixtures.Classroom;
 import systems.helius.reflet.fixtures.ClassroomGenerator;
 import systems.helius.reflet.fixtures.CourseGenerator;
@@ -30,7 +30,7 @@ import java.lang.invoke.MethodHandles;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Benchmarks {@link BeanIntrospector#seek(Class, Object, java.lang.invoke.MethodHandles.Lookup)}
+ * Benchmarks {@link ObjectInspector#seek(Class, Object, java.lang.invoke.MethodHandles.Lookup)}
  * on one fixed-size school graph using a cached inspector.
  *
  * <p>The graph is built so that each multi-value field in the object graph is represented
@@ -72,7 +72,7 @@ import java.util.concurrent.TimeUnit;
 @Fork(value = 2)
 @Warmup(time = 10, iterations = 5)
 @Measurement(time = 20, iterations = 5)
-public class BeanIntrospectorBenchmark {
+public class ObjectInspectorBenchmark {
 
     private static final MethodHandles.Lookup LOOKUP = MethodHandles.lookup();
 
@@ -84,22 +84,22 @@ public class BeanIntrospectorBenchmark {
     /**
      * Measures one full object-graph traversal searching for all reachable strings.
      *
-     * @param inspector cached introspector benchmark state
+     * @param inspector cached inspector benchmark state
      * @param plan      generated fixed-size input graph state
      * @param bh        JMH sink to prevent dead-code elimination
-     * @throws IntrospectionException if fatal introspection access errors happen
+     * @throws InspectionException if fatal inspection access errors happen
      */
     @Benchmark
     public void seekAllReachableStrings(Caching inspector, ExecutionPlan plan, Blackhole bh)
-            throws IntrospectionException {
-        bh.consume(inspector.introspector.seek(String.class, plan.school, LOOKUP));
+            throws InspectionException {
+        bh.consume(inspector.inspector.seek(String.class, plan.school, LOOKUP));
     }
 
     /**
      * Provides one fixed school object graph for each benchmark iteration.
-     * This execution plan is meant to be worst-case for the introspector,
+     * This execution plan is meant to be worst-case for the inspector,
      * where the graph is very complex. This exposes more sharply
-     * the performance of the BeanIntrospector and its components as a system.
+     * the performance of the ObjectInspector and its components as a system.
      *
      * <p>The graph is constructed once per iteration via {@link #setupSchool()} and reused
      * across all benchmark invocations within that iteration.</p>
@@ -154,18 +154,18 @@ public class BeanIntrospectorBenchmark {
     }
 
     /**
-     * Holds a cached {@link BeanIntrospector} instance for all benchmark invocations in a trial.
+     * Holds a cached {@link ObjectInspector} instance for all benchmark invocations in a trial.
      */
     @State(Scope.Benchmark)
     public static class Caching {
-        BeanIntrospector introspector;
+        ObjectInspector inspector;
 
         /**
-         * Initializes the cached introspector once per trial.
+         * Initializes the cached inspector once per trial.
          */
         @Setup(Level.Trial)
         public void initialize() {
-            introspector = new BeanIntrospector();
+            inspector = new ObjectInspector();
         }
     }
 }

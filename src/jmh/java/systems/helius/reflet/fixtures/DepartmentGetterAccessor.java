@@ -1,7 +1,7 @@
 package systems.helius.reflet.fixtures;
 
-import systems.helius.reflet.IntrospectionContext;
-import systems.helius.reflet.IntrospectionSettings;
+import systems.helius.reflet.InspectionContext;
+import systems.helius.reflet.InspectionSettings;
 import systems.helius.reflet.exceptions.AccessorException;
 import systems.helius.reflet.accessors.Content;
 import systems.helius.reflet.accessors.ContentAccessor;
@@ -46,8 +46,8 @@ public class DepartmentGetterAccessor implements ContentAccessor {
     @Override
     public Collection<Content> extract(Object current,
                                        @Nullable Field holdingField,
-                                       IntrospectionContext<?> context,
-                                       IntrospectionSettings settings) throws AccessorException {
+                                       InspectionContext<?> context,
+                                       InspectionSettings settings) throws AccessorException {
         Department dept = (Department) current;
         List<Content> contents = new ArrayList<>(4);
         contents.add(new Content(dept.getName(), NAME_FIELD));

@@ -1,8 +1,8 @@
 package systems.helius.reflet.accessors;
 
 import org.jspecify.annotations.Nullable;
-import systems.helius.reflet.IntrospectionContext;
-import systems.helius.reflet.IntrospectionSettings;
+import systems.helius.reflet.InspectionContext;
+import systems.helius.reflet.InspectionSettings;
 
 import java.lang.reflect.Field;
 import java.util.*;
@@ -17,7 +17,7 @@ public class IterativeMapAccessor implements ContentAccessor {
     }
 
     @Override
-    public Collection<Content> extract(Object current, @Nullable Field holdingField, IntrospectionContext<?> context, IntrospectionSettings settings) {
+    public Collection<Content> extract(Object current, @Nullable Field holdingField, InspectionContext<?> context, InspectionSettings settings) {
         Map<?, ?> map = (Map<?, ?>) current;
         var content = new ArrayList<Content>(map.size() * 2);
         for (Map.Entry<?, ?> entry : map.entrySet()) {

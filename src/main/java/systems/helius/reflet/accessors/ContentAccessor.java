@@ -1,8 +1,8 @@
 package systems.helius.reflet.accessors;
 
 import org.jspecify.annotations.Nullable;
-import systems.helius.reflet.IntrospectionContext;
-import systems.helius.reflet.IntrospectionSettings;
+import systems.helius.reflet.InspectionContext;
+import systems.helius.reflet.InspectionSettings;
 import systems.helius.reflet.exceptions.AccessorException;
 
 import java.lang.reflect.Field;
@@ -35,7 +35,7 @@ public interface ContentAccessor {
      * @param current      the current value to access the innards of.
      * @param holdingField the field that contained the current value.
      *                     Null when current is the root of the search.
-     * @param context      the current introspection context
+     * @param context      the current inspection context
      * @param settings     settings of the current search
      * @return a collection of the values within the current object.
      * This collection is not obligated to represent every single field within the object,
@@ -44,6 +44,6 @@ public interface ContentAccessor {
      */
     Collection<Content> extract(Object current,
                                 @Nullable Field holdingField,
-                                IntrospectionContext<?> context,
-                                IntrospectionSettings settings) throws AccessorException;
+                                InspectionContext<?> context,
+                                InspectionSettings settings) throws AccessorException;
 }

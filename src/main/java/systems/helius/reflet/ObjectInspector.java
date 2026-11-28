@@ -10,15 +10,15 @@ import java.util.*;
 
 import static java.lang.invoke.MethodHandles.Lookup;
 
-public class BeanIntrospector {
-    protected final IntrospectionSettings settings;
+public class ObjectInspector {
+    protected final InspectionSettings settings;
 
-    public BeanIntrospector() {
+    public ObjectInspector() {
         this(null);
     }
 
-    public BeanIntrospector(IntrospectionSettings settings) {
-        this.settings = settings != null ? settings : new IntrospectionSettings();
+    public ObjectInspector(InspectionSettings settings) {
+        this.settings = settings != null ? settings : new InspectionSettings();
     }
 
 
@@ -29,21 +29,21 @@ public class BeanIntrospector {
      * @param root seek into
      * @param context the context of the caller. Should always be MethodHandles.lookup();
      * @return every instance found of the given type
-     * @throws IntrospectionException if any fatal access issues are encountered during the introspection.
-     * @see <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/IdentityHashMap.html">Java 17 API: IdentitHashMap</a>
+     * @throws InspectionException if any fatal access issues are encountered during the inspection.
+     * @see <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/IdentityHashMap.html">Java 17 API: IdentityHashMap</a>
      */
-    public <T> Set<T> seek(Class<T> targetType, Object root, Lookup context) throws IntrospectionException {
+    public <T> Set<T> seek(Class<T> targetType, Object root, Lookup context) throws InspectionException {
         Set<T> found = Collections.newSetFromMap(new IdentityHashMap<>());
         Set<Object> visited = Collections.newSetFromMap(new IdentityHashMap<>());
         try {
             depthFirstSearch(root,
                     null,
                     0,
-                    new IntrospectionContext<>(targetType, context, found, visited, settings.getContentAccessor()),
+                    new InspectionContext<>(targetType, context, found, visited, settings.getContentAccessor()),
                     settings);
         } catch (TracedAccessException e) {
             e.setRoot(root);
-            throw new IntrospectionException(e);
+            throw new InspectionException(e);
         }
         return found;
     }
@@ -52,8 +52,8 @@ public class BeanIntrospector {
     protected <T> void depthFirstSearch(Object current,
                                         @Nullable Field holdingField,
                                         int depth,
-                                        IntrospectionContext<T> context,
-                                        IntrospectionSettings settings) throws TracedAccessException {
+                                        InspectionContext<T> context,
+                                        InspectionSettings settings) throws TracedAccessException {
         // Checks
         if (current == null || depth >= settings.getMaxDepth() || context.visited().contains(current))
             return;
@@ -73,7 +73,7 @@ public class BeanIntrospector {
         descendInto(current, holdingField, depth, context, settings);
     }
 
-    protected <T> void descendInto(Object current, Field holdingField, int depth, IntrospectionContext<T> context, IntrospectionSettings settings) throws TracedAccessException {
+    protected <T> void descendInto(Object current, Field holdingField, int depth, InspectionContext<T> context, InspectionSettings settings) throws TracedAccessException {
         Collection<Content> content;
         try {
             content = context.contentAccessor().extract(current, holdingField, context, settings);

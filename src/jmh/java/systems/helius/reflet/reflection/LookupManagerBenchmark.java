@@ -19,7 +19,7 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * Benchmarks {@link LookupManager#getPrivilegedLookup(Class, java.lang.invoke.MethodHandles.Lookup,
- * java.lang.invoke.MethodHandles.Lookup...)} on the two dominant introspection paths:
+ * java.lang.invoke.MethodHandles.Lookup...)} on the two dominant inspection paths:
  *
  * <ul>
  *     <li><b>Cache-hit success</b> ({@link #resolveAccessibleCached}): an entitled caller resolves a
@@ -41,7 +41,7 @@ public class LookupManagerBenchmark {
     private static final MethodHandles.Lookup LOOKUP = MethodHandles.lookup();
 
     /**
-     * Measures resolving an accessible, already-cached class (steady-state introspection cost).
+     * Measures resolving an accessible, already-cached class (steady-state inspection cost).
      *
      * @param state per-trial benchmark state.
      * @param bh    JMH sink to prevent dead-code elimination.

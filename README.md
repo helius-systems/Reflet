@@ -16,8 +16,8 @@ implementation group: 'systems.helius', name: 'helius-commons', version: '0.8.1'
 
 Minimum java version: 17
 
-## Introspection
-To use the introspection ability of this library, simply create an instance of BeanIntrospector.
+## Inspection
+To use the inspection ability of this library, simply create an instance of ObjectInspector.
 You then call the `seek(Class, Object, MethodHandles.Lookup` method on it.
 
 Example:
@@ -26,7 +26,7 @@ Example:
     var structure = new ComplexStructure();
 
     // Usage
-    Set<Foo> found = new BeanIntrospector().seek(Foo.class, structure, MethodHandles.lookup());
+    Set<Foo> found = new ObjectInspector().seek(Foo.class, structure, MethodHandles.lookup());
     
     // Validation
     assertEquals(2, found.size());
@@ -36,8 +36,8 @@ Example:
 In this example, IntHolder is a deeply nested (4 classes down) class and attribute within [ComplexStructure](https://github.com/helius-systems/reflet/blob/main/src/test/java/systems/helius/reflet/fixtures/ComplexStructure.java).
 
 
-For more examples, look at [the tests](https://github.com/helius-systems/reflet/blob/main/src/test/java/systems/helius/reflet/reflection/BeanIntrospectorTest.java).
-You may reuse the same BeanIntrospector across different calls.
+For more examples, look at [the tests](https://github.com/helius-systems/reflet/blob/main/src/test/java/systems/helius/reflet/reflection/ObjectInspectorTest.java).
+You may reuse the same ObjectInspector across different calls.
 
 ### The Lookup object
 From: [Java 17 API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/invoke/MethodHandles.Lookup.html)
@@ -46,8 +46,8 @@ A shared Lookup object delegates the capability to create method handles on priv
 Even if privileged code uses the Lookup object, the access checking is confined to the privileges of the original lookup class.
 
 ### Accessing base Java classes
-The default content accessors of the `BeanIntrospector` know how to handle collections (Iterables really), maps, and arrays out of the box.
-Still, if you really want the introspector to penetrate into the `java.lang` classes, add the following JVM options to your launch configuration:
+The default content accessors of the `ObjectInspector` know how to handle collections (Iterables really), maps, and arrays out of the box.
+Still, if you really want the inspector to penetrate into the `java.lang` classes, add the following JVM options to your launch configuration:
 ```
 --add-opens java.base/java.lang=ALL-UNNAMED
 --add-opens java.base/java.nio=ALL-UNNAMED

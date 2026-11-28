@@ -1,7 +1,7 @@
 package systems.helius.reflet;
 
 /**
- * Determines how introspection reacts when a class or member cannot be made accessible.
+ * Determines how inspection reacts when a class or member cannot be made accessible.
  */
 public enum AccessDenialPolicy {
     /**

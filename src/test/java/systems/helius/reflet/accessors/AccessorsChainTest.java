@@ -1,8 +1,8 @@
 package systems.helius.reflet.accessors;
 
 import org.junit.jupiter.api.Test;
-import systems.helius.reflet.IntrospectionContext;
-import systems.helius.reflet.IntrospectionSettings;
+import systems.helius.reflet.InspectionContext;
+import systems.helius.reflet.InspectionSettings;
 import systems.helius.reflet.exceptions.AccessorException;
 import systems.helius.reflet.exceptions.ExceptionResolution;
 import systems.helius.reflet.fixtures.Foo;
@@ -134,8 +134,8 @@ class AccessorsChainTest {
 
         @Override
         public Collection<Content> extract(Object current, java.lang.reflect.Field holdingField,
-                                           IntrospectionContext<?> context,
-                                           IntrospectionSettings settings) {
+                                           InspectionContext<?> context,
+                                           InspectionSettings settings) {
             return Collections.emptyList();
         }
     }
@@ -241,7 +241,7 @@ class AccessorsChainTest {
                 .addLast(new FailingAccessor(new IllegalStateException("boom")))
                 .build();
 
-        IntrospectionSettings settings = IntrospectionSettings.builder()
+        InspectionSettings settings = InspectionSettings.builder()
                 .withExceptionHandler(context -> ExceptionResolution.skip())
                 .build();
 
@@ -255,7 +255,7 @@ class AccessorsChainTest {
                 .build();
 
         Content replacement = new Content("fallback", null);
-        IntrospectionSettings settings = IntrospectionSettings.builder()
+        InspectionSettings settings = InspectionSettings.builder()
                 .withExceptionHandler(context -> ExceptionResolution.substitute(List.of(replacement)))
                 .build();
 
@@ -270,7 +270,7 @@ class AccessorsChainTest {
 
         AccessorException exception = assertThrows(
                 AccessorException.class,
-                () -> chain.extract(new Object(), null, testContext(), IntrospectionSettings.builder().build())
+                () -> chain.extract(new Object(), null, testContext(), InspectionSettings.builder().build())
         );
 
         assertTrue(exception.isFatal());
@@ -283,7 +283,7 @@ class AccessorsChainTest {
                 .addLast(new FailingAccessor(new AccessorException("non-fatal")))
                 .build();
 
-        IntrospectionSettings settings = IntrospectionSettings.builder()
+        InspectionSettings settings = InspectionSettings.builder()
                 .withExceptionHandler(context -> ExceptionResolution.propagate())
                 .build();
 
@@ -304,11 +304,11 @@ class AccessorsChainTest {
                 .build();
 
         assertEquals(Collections.emptyList(),
-                chain.extract(new Object(), null, testContext(), IntrospectionSettings.builder().build()));
+                chain.extract(new Object(), null, testContext(), InspectionSettings.builder().build()));
     }
 
-    private static IntrospectionContext<Object> testContext() {
-        return new IntrospectionContext<>(Object.class, MethodHandles.lookup(), Set.of(), Set.of(), AccessorsChain.builder(false).build());
+    private static InspectionContext<Object> testContext() {
+        return new InspectionContext<>(Object.class, MethodHandles.lookup(), Set.of(), Set.of(), AccessorsChain.builder(false).build());
     }
 
     private static final class FailingAccessor implements ContentAccessor {
@@ -325,8 +325,8 @@ class AccessorsChainTest {
 
         @Override
         public Collection<Content> extract(Object current, Field holdingField,
-                                           IntrospectionContext<?> context,
-                                           IntrospectionSettings settings) throws AccessorException {
+                                           InspectionContext<?> context,
+                                           InspectionSettings settings) throws AccessorException {
             if (throwable instanceof RuntimeException runtimeException) {
                 throw runtimeException;
             }

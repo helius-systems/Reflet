@@ -5,7 +5,7 @@ import systems.helius.reflet.accessors.Content;
 import java.util.Collection;
 
 /**
- * Describes the action selected by an {@link IntrospectionFailureHandler} for a given exception.
+ * Describes the action selected by an {@link InspectionFailureHandler} for a given exception.
  */
 public sealed interface ExceptionResolution permits ExceptionResolution.Skip,
         ExceptionResolution.Propagate,
