@@ -12,7 +12,7 @@ plugins {
     id "java-library"
     id "com.vanniktech.maven.publish" version "0.35.0"
     id "signing"
-    id "me.champeau.jmh" version "0.7.2"
+    id "me.champeau.jmh" version "0.7.3"
     id "jacoco"
 }
 
@@ -72,6 +72,21 @@ sourceSets {
 configurations {
     jmhImplementation.extendsFrom(testImplementation)
     jmhRuntimeOnly.extendsFrom(testRuntimeOnly)
+}
+
+jmh {
+    failOnError = true
+    humanOutputFile = layout.buildDirectory.file("reports/jmh/human.txt").get().asFile
+    resultsFile = layout.buildDirectory.file("reports/jmh/results.json").get().asFile
+    resultFormat = "JSON"
+
+    if (providers.gradleProperty("benchmarkProfile").getOrElse("full") == "ci") {
+        fork = 1
+        warmupIterations = 1
+        iterations = 2
+        warmup = "3s"
+        timeOnIteration = "5s"
+    }
 }
 
 mavenPublishing {
