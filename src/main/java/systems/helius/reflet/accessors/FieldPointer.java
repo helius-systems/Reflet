@@ -3,6 +3,7 @@ package systems.helius.reflet.accessors;
 import java.lang.invoke.VarHandle;
 import java.lang.reflect.Field;
 import java.util.Objects;
+import java.util.Optional;
 
 /**
  * Represents a value, the object that holds it, and the field that holds it.
@@ -41,6 +42,12 @@ public class FieldPointer<T> implements Pointer<T> {
         varHandle.set(holder, value);
     }
 
+    @SuppressWarnings("unchecked")
+    @Override
+    public Class<? super T> type() {
+        return (Class<? super T>) holdingField.getType();
+    }
+
     @Override
     public boolean equals(Object obj) {
         if (obj == null || getClass() != obj.getClass()) return false;
@@ -55,5 +62,10 @@ public class FieldPointer<T> implements Pointer<T> {
         result = 31 * result + System.identityHashCode(holder);
         result = 31 * result + Objects.hashCode(holdingField);
         return result;
+    }
+
+    @Override
+    public Desc describe() {
+        return null; // TODO
     }
 }

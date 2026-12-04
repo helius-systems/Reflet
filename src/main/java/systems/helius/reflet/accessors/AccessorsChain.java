@@ -14,14 +14,14 @@ import java.util.concurrent.ConcurrentHashMap;
  * A composite accessor that checks multiple accessors in order and uses the first one that accepts the current value.
  */
 public class AccessorsChain implements ContentAccessor {
-    private List<ContentAccessor> chain;
+    private final List<ContentAccessor> chain;
     /**
      * A cache of appropriate accessors for each class, to avoid repeatedly checking the chain for the same class.
      * The key is the class of the current value, and the value is the first accessor in the chain that accepts that class.
      * If no accessor accepts a class, it will not be added to the cache, and the chain will be checked again for that class.
      * This helps improve performance by avoiding redundant checks.
      */
-    private Map<Class<?>, ContentAccessor> appropriate = new ConcurrentHashMap<>();
+    private final Map<Class<?>, ContentAccessor> appropriate = new ConcurrentHashMap<>();
 
     protected AccessorsChain(AccessorsChain.Builder builder) {
         this.chain = new ArrayList<>(builder.chain.size() + (builder.lastResortEnabled ? 1 : 0));

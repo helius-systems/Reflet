@@ -34,4 +34,14 @@ public class ArrayPointer<T> implements Pointer<T> {
     public void set(@Nullable T value) {
         Array.set(holder, index, value);
     }
+
+    @Override
+    public Class<? super T> type() {
+        return null; // TODO
+    }
+
+    @Override
+    public Desc describe() {
+        return null; // TODO
+    }
 }
